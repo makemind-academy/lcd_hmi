@@ -20,12 +20,14 @@ import 'package:mcp_server/mcp_server.dart';
 /// It owns no device logic of its own: the thermal model lives in C, the screen
 /// lives in the definition. The bridge is the wire between them.
 void main(List<String> args) async {
+  // Relative paths below are the server folder's, wherever the server is started from.
+  Directory.current = File.fromUri(Platform.script).parent.parent;
   final firmware = FirmwareLink();
   await firmware.start();
 
   const config = McpServerConfig(
     name: 'Panel Bridge',
-    version: '1.0.0',
+    version: '1.0.1',
     capabilities: ServerCapabilities(
       tools: ToolsCapability(listChanged: true),
       resources: ResourcesCapability(listChanged: true),
@@ -38,7 +40,10 @@ void main(List<String> args) async {
 
   PanelBridge(server, firmware).register();
 
-  await Completer<void>().future; // keep the process alive
+  // A stdio server lives as long as its client: when the client closes
+  // the connection, the process ends with it.
+  await transport.onClose;
+  exit(0);
 }
 
 /// Talks to the C firmware over its line-delimited JSON stdio channel.

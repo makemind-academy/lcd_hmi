@@ -21,10 +21,11 @@ with Server(["dart", "run", "bin/server.dart"], cwd=BRIDGE) as s:
     assert float(up["target"]) > float(st["target"]), (st, up)
 
 ap = AppPlayer()
-ap.register_server("com.makemind.sample.lcd_hmi", "TH-100 panel", cwd=BRIDGE)
+ap.register_server("com.makemind.sample.lcd_hmi", "TH-100 panel", server_dir=BRIDGE)
 ap.restart()
 ap.open_server("com.makemind.sample.lcd_hmi")
-ap.wait_text("Setpoint")
+# Wait for text only the panel has: the launcher behind it also lists an "Oven Setpoint" app.
+ap.wait_text("Line 2 · mixer jacket")
 ap.shot(f"{CAP}/still_idle.png")
 for _ in range(3):
     ap.tap("Setpoint +1 °C")

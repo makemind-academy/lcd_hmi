@@ -1,13 +1,13 @@
 name: panel_bridge_server
 description: MCP bridge that exposes the simulated panel firmware's tools and serves the HMI definition.
-version: 1.0.0
+version: 1.0.1
 publish_to: 'none'
 
 environment:
   sdk: '>=3.0.0 <4.0.0'
 
 dependencies:
-  mcp_server: ^2.1.1
+  mcp_server: ^3.1.1
 
 dev_dependencies:
   lints: ^3.0.0

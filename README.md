@@ -20,7 +20,7 @@ Nothing is reflashed to change the screen. The definition is a resource, and the
 
 ## Open it in AppPlayer
 
-Add a server app with command `dart`, arguments `run bin/server.dart`, working directory `bridge_server/`. The bridge starts the firmware itself.
+Add a server app with command `dart`, arguments `run <absolute path>/bridge_server/bin/server.dart`. The server finds its own files from where it is, so no working folder is needed. The bridge starts the firmware itself.
 
 ## Verify
 
